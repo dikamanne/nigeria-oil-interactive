@@ -10,8 +10,8 @@
   let innerHeight = $state(0);
   let track = $state<HTMLElement>();
 
-  // Scroll progress: how far through the tall track are we, 0 to 1?
-  // We re-measure the track's position on every scroll (reading scrollY makes
+  // scroll progress- how far through the tall track are we, 0 to 1?
+  //  re-measure the track's position on every scroll (reading scrollY makes
   // this re-run), so it doesn't matter what element the page is nested in.
   let progress = $derived.by(() => {
     void scrollY;
@@ -24,7 +24,7 @@
   let active = $derived(stations[activeIndex]);
   let owner = $derived(ownerAt(progress));
 
-  // Scroll the page so the pipe's tip lands exactly on station i.
+  // scroll the page so the pipe's tip lands exactly on station i.
   function goTo(i: number) {
     if (!track) return;
     const k = Math.min(Math.max(i, 0), stations.length - 1);
@@ -37,15 +37,6 @@
 <svelte:window bind:scrollY bind:innerHeight />
 
 <div class="meter" style:width="{progress * 100}%"></div>
-
-<header class="intro">
-  <h1>Vested in the Crown</h1>
-  <p>
-    In January 1956 a Shell-BP well at Oloibiri, in the Niger Delta, struck oil in commercial
-    quantity. Who would own it had been settled decades earlier. Scroll to follow the pipe through
-    the laws that decided, or select any dot to jump to it.
-  </p>
-</header>
 
 <section class="track" bind:this={track} style:height="{stations.length * 90}vh">
   <div class="stage">
@@ -87,8 +78,7 @@
 
 <style>
   .meter { position: fixed; top: 0; left: 0; height: 4px; background: var(--highlight); z-index: 10; }
-  .intro { max-width: 38rem; margin: 0 auto; padding: 24vh 1.2rem 18vh; }
-  .intro h1 { font-size: clamp(2.6rem, 9vw, 5rem); }
+  
 
   .track { position: relative; }
   .stage {

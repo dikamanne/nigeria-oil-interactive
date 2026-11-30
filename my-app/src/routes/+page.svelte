@@ -2,12 +2,19 @@
   import Hero from '../components/Hero.svelte';
   import Document from  '../components/Document.svelte';
   import App from '../components/App.svelte';
+  import Intro from '../components/Intro.svelte';
+  import Conclusion from '../components/Conclusion.svelte';
+  import LawsText from '../components/LawsText.svelte';
+  import HCDTText from '../components/HCDTText.svelte';
 </script>
 
 <Hero />
+<Intro />
 <App />
+<LawsText />
 <Document />
-
+<HCDTText />
+<Conclusion />
 
 
 
