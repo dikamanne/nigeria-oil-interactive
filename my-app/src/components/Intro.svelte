@@ -11,9 +11,9 @@
 
 <div class = "paragraph-wrapper">
 <p class="intro-paragraph">
-      For decades, people of the Niger Delta have argued for returning ownership of oil back to the community. 
-      The central question here is: will communal oil ownership improve their local economy and on a larger scale Nigeria’s? 
+      For decades, the people of the Niger Delta have argued for the return of oil ownership to their communities. 
       To the people in the region, communal ownership would mean having direct control over land and its resources, managing extraction revenues locally and holding real decision-making power over environmental protection. 
+      The central question here is: will communal oil ownership improve their local economy and on a larger scale Nigeria’s? 
       <br />
       <br />
 
@@ -28,7 +28,7 @@ Norway is often considered to be the gold standard because of its high developme
 
  <br />
  <br />
-Weak institutions are a core driver of NIgeria’s resource curse, rooted heavily in its inherited colonial legal design. In this article, I trace the historical transfer of oil ownership and examine the colonial legacies that brought Nigeria to this point.
+Weak institutions are a core driver of Nigeria’s resource curse, rooted heavily in its inherited colonial legal design. In the graphic below, I trace the historical transfer of oil ownership and examine the colonial legacies that brought Nigeria to this point.
 
 </p>
 </div>

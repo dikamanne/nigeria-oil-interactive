@@ -22,7 +22,7 @@
     </h1>
 
     <p class="hero-sub-narrative">
-      .....
+    An exploration of the legal history surrounding Nigeria's relationship with oil, local resistance and efforts to improve equity
     </p>
 
     <div class="author-byline-block">

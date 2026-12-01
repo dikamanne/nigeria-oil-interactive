@@ -20,7 +20,7 @@ export type Station = {
 type Raw = Omit<Station, 'at'>;
 
 const raw: Raw[] = [
-  { id: 'resist', year: '1900', title: 'Many states, then conquest',
+  { id: 'resist', year: '1900', title: 'Pre-colonial states',
     text: 'Before 1900 the land that became Nigeria held many self-governing states: Kanem-Bornu, the Sokoto Caliphate, Ife, Benin, Oyo and Delta city-states such as Nembe, Bonny and New Calabar. From 1900 Britain moved to rule them, and resistance to the occupation continued until about 1906.' },
   { id: 'pool', year: '1906', title: 'Pooling the money',
     text: 'Lagos was joined to the southern protectorate. The aim was one central policy and shared resources, so that revenue from the south would cover the cost of the north.' },
@@ -32,8 +32,8 @@ const raw: Raw[] = [
     note: 'We step back a few years: the 1907 law came before the 1914 merger.' },
   { id: 'sapara', year: '1907', title: 'A motion defeated',
     text: 'Sapara Williams, an unofficial member of the Legislative Council, asked that rulers share in what was found on their land. The official members voted him down. The Governor then gave Bergheim’s company exclusive oil rights in the south-west.' },
-  { id: 'gate', year: '1914', title: 'The gate', kind: 'gate',
-    quote: 'No lease or license shall be granted except to a British subject or to a British company registered in Great Britain or in a British colony…',
+  { id: 'gate', year: '1914', title: 'First Oil Law', kind: 'gate',
+    quote: '"No lease or license shall be granted except to a British subject or to a British company registered in Great Britain or in a British colony and having its principal place of business within Her Majesty’s dominion, the chairman and managing director (if any) and the majority of the directors of which are British subjects."[Mineral Oils Ordinance No. 17 of 1914]',
     text: 'The first oil law of the merged country. Licences went only to British subjects and companies with a British-majority board. Nigerian firms could not hold one.' },
   { id: 'crown', year: '1916', title: 'Vested in the Crown', kind: 'crown', owner: 'crown',
     quote: 'The entire property in and control of the minerals, and mineral oils, in under or upon any land in Nigeria… is and shall be vested in the Crown…',
@@ -49,10 +49,6 @@ const raw: Raw[] = [
     text: 'The Mineral Oil Ordinance of 1945 did not require landowners’ consent before exploration or production. Landowners and the NCNC party objected, and the Zikist movement called the proposed land and mineral laws “obnoxious ordinances”. A new Governor-General reviewed the bills in 1947, and landowners were promised compensation and that no land would be taken without Colonial Office permission.' },
   { id: 'drill', year: '1951', title: 'Drilling begins',
     text: 'Shell D’Arcy drilled its first test well, near Owerri. The same year its licence shrank from the whole country to about a sixth of it, focused on the south.' },
-  { id: 'non-comm oil', year: '1953', title: 'Oil Discovered in Non-Commercial quant',
-    text: 'Akata near Eket'},
-  { id: 'mobil', year: '1955', title: 'mobil',
-    text: 'mobil oil exploration license granted'},
   { id: 'oloibiri', year: '1956', title: 'Oloibiri',
     text: 'In January, Shell-BP found oil in commercial quantity at Oloibiri, at about 12,000 feet. A pipeline to Port Harcourt followed, and by March 1958 the field was producing 5,000 barrels a day.',
     note: 'At this stage the companies set their own production levels and prices. The government’s interest was tax, rent and royalty.' },
@@ -78,7 +74,12 @@ const raw: Raw[] = [
   { id: 'now', year: 'Today', title: 'Still unsettled',
     text: 'After 2003, militancy rose in the Niger Delta. Shell began selling onshore assets, including eight blocks for $2.7bn in 2012. Successive governments tried to overhaul the oil laws, and the reform bill became a battleground between the government and oil companies.',
     note: 'Code4SA’s paper ends around 2016. Later developments, such as the 2021 Petroleum Industry Act, need your own sourcing.' }
-];
+  { id: '2021', year: '2021', title: 'Modern Law',
+    text: 
+  }
+
+
+  ];
 
 // Space the stations evenly along the pipe. Add or remove entries above and this adapts.
 export const stations: Station[] = raw.map((s, i) => ({
