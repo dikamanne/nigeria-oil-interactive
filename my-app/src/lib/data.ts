@@ -74,9 +74,6 @@ const raw: Raw[] = [
   { id: 'now', year: 'Today', title: 'Still unsettled',
     text: 'After 2003, militancy rose in the Niger Delta. Shell began selling onshore assets, including eight blocks for $2.7bn in 2012. Successive governments tried to overhaul the oil laws, and the reform bill became a battleground between the government and oil companies.',
     note: 'Code4SA’s paper ends around 2016. Later developments, such as the 2021 Petroleum Industry Act, need your own sourcing.' }
-  { id: '2021', year: '2021', title: 'Modern Law',
-    text: 
-  }
 
 
   ];
