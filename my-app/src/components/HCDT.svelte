@@ -198,7 +198,7 @@ $effect(() => {
               width={MAX_BAR_WIDTH * 0.7}
               height="28"
               rx="14"
-              fill="#0F766E"
+              fill="#341539"
             />
             <text x={BAR_START_X + 16} y="79" class="svg-sub-light">
               172 Incorporated (Active)

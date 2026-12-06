@@ -3,7 +3,6 @@
   import PipelineGraphic from '../components/PipelineGraphic.svelte';
   import Intro from '../components/Intro.svelte';
   import Conclusion from '../components/Conclusion.svelte';
-  import LawsText from '../components/LawsText.svelte';
   import HCDTText from '../components/HCDTText.svelte';
   import HCDT from '../components/HCDT.svelte'
 </script>
@@ -11,7 +10,6 @@
 <Hero />
 <Intro />
 <PipelineGraphic  />
-<LawsText />
 <HCDTText />
 <HCDT />
 <Conclusion />

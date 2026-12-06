@@ -33,7 +33,7 @@ export const STEPS = [
     id: 4,
     tab: 'Way Forward',
     headline: 'Four Reforms Communities Are Demanding',
-    caption:'Click each card below to compare the current statutory rule against the reforms advocated by Niger Delta host communities and accountability groups.',
+    caption:'Click each card above to compare the current statutory rule against the reforms advocated by Niger Delta host communities and accountability groups.',
     source: 'Source: Host Community Coalitions & Policy Reform Proposals'
 }
 ]
@@ -44,9 +44,9 @@ export const FINANCIALS = {
   sampleOpexBillions: 100, // Used to illustrate tangible Naira impact on a ₦100B OPEX
   totalPoolBillions: 373,
   splits: [
-    { id: 'projects', label: 'Capital Projects', pct: 0.75, color: '#0F766E' },
-    { id: 'reserve', label: 'Reserve Fund', pct: 0.20, color: '#2563EB' },
-    { id: 'admin', label: 'Admin Costs', pct: 0.05, color: '#64748B' }
+    { id: 'projects', label: 'Capital Projects', pct: 0.75, color: '#341539' },
+    { id: 'reserve', label: 'Reserve Fund', pct: 0.20, color: '#632b6b' },
+    { id: 'admin', label: 'Admin Costs', pct: 0.05, color: '#9987A5' }
   ]
 };
 

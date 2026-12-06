@@ -30,9 +30,10 @@
 <style>
   .w { margin: 1rem 0; display: grid; gap: 0.6rem; }
   label { display: grid; gap: 0.2rem; }
-  .yr { font: 500 1.6rem var(--mono); }
+  
+  .yr { font: 500 1.6rem var(--mono); color:darkslategray}
   input { width: 100%; accent-color: var(--highlight); }
-  .row { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.8rem; font-size: 0.95rem; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.8rem; font-size: 0.95rem; color:black; }
   .track { grid-column: 1 / -1; height: 0.9rem; background: var(--card); border: 1px solid var(--line); }
   .fill { height: 100%; transition: width 0.4s ease; }
   .fine { margin: 0; font-size: 0.85rem; color: var(--muted); }

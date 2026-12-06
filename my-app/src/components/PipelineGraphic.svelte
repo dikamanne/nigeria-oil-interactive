@@ -61,7 +61,7 @@
           </article>
         {/key}
       {:else}
-        <p class="hint">Keep scrolling. The pipe begins in 1900.</p>
+        <p class="hint">Please keep scrolling, the pipe begins in 1900.</p>
       {/if}
 
       <div class="nav">
@@ -99,7 +99,7 @@
   .note { color: black; font-size: 0.92rem; font-style: italic; }
   .hint { color: black; }
   .nav { display: flex; gap: 0.6rem; }
-  .outro { background-color:#FDF6E2;  margin: 0 auto; padding: 10vh 1.2rem calc(10vh + env(safe-area-inset-bottom, 0px)); background-color:#FDF6E2; }
+  .outro { font-size: 10px; background-color:#FDF6E2;   padding: 3rem 10rem; background-color:#FDF6E2; }
   .outro .outro-text {color:black}
 
   @media (max-width: 640px) {

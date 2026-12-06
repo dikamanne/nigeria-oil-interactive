@@ -24,14 +24,14 @@ const raw: Raw[] = [
     text: 'Before 1900 the land that became Nigeria held many self-governing states: Kanem-Bornu, the Sokoto Caliphate, Ife, Benin, Oyo and Delta city-states such as Nembe, Bonny and New Calabar. From 1900 Britain moved to rule them, and resistance to the occupation continued until about 1906.' },
   { id: 'pool', year: '1906', title: 'Pooling the money',
     text: 'Lagos was joined to the southern protectorate. The aim was one central policy and shared resources, so that revenue from the south would cover the cost of the north.' },
+  
+  { id: 'bitumen', year: '1907', title: 'Nigerian Bitumen Oil Corporation',
+    text: 'Nigerian Bitumen Oil Corporation is granted an exploration license for Southwestern Nigeria under the Southern Nigeria Mining Regulation (Oil) Ordinanace of 1907',
+    note: 'The regulation caused friction among Lagos elites as it allowed the governor to enter into agreement with thraditional rulers on sale of surface and subsurface minerals without rental payments.'
+  },
   { id: 'merge', year: '1914', title: 'One country, no vote',
     text: 'Lord Lugard merged the north and south. The records show Nigerians were not asked whether they agreed.',
     note: 'Raji and Abejide argue the merger should not be seen as a mistake. Historians disagree about its legacy.' },
-  { id: 'oil07', year: '1907', title: 'Oil gets its own law',
-    text: 'John Simon Bergheim, a British engineer, asked the Colonial Office for backing. It refused to fund him but wrote oil rules separate from mining rules. Section 5 let the Governor agree sales of surface and underground minerals with traditional rulers without rent on oil.',
-    note: 'We step back a few years: the 1907 law came before the 1914 merger.' },
-  { id: 'sapara', year: '1907', title: 'A motion defeated',
-    text: 'Sapara Williams, an unofficial member of the Legislative Council, asked that rulers share in what was found on their land. The official members voted him down. The Governor then gave Bergheim’s company exclusive oil rights in the south-west.' },
   { id: 'gate', year: '1914', title: 'First Oil Law', kind: 'gate',
     quote: '"No lease or license shall be granted except to a British subject or to a British company registered in Great Britain or in a British colony and having its principal place of business within Her Majesty’s dominion, the chairman and managing director (if any) and the majority of the directors of which are British subjects."[Mineral Oils Ordinance No. 17 of 1914]',
     text: 'The first oil law of the merged country. Licences went only to British subjects and companies with a British-majority board. Nigerian firms could not hold one.' },
@@ -59,22 +59,23 @@ const raw: Raw[] = [
   
     { id: 'ppta', year: '1959', title: 'A 50-50 split',
     text: 'The Petroleum Profits Tax Act set a 50-50 profit share with foreign producers. It took effect from 1 January 1958, so it covered all production at Oloibiri. The model came from the Middle East, which had copied Venezuela’s 1948 system.' },
-  { id: 'war', year: '1967', title: 'Twelve states', widget: 'cut',
+  { id: 'war', year: '1967', title: 'Twelve states', 
     text: 'Nigeria produced 580,000 barrels a day, 84% of it by Shell-BP. As the Eastern Region moved towards secession and began demanding royalties, General Gowon divided the country into twelve states. The Eastern Region became three, and the core Igbo state, East Central, was cut off from the oil-producing Delta. The war that followed lasted until 1970, with over two million deaths, direct and indirect.',
     note: 'Most accounts stress ethnic causes. The Code4SA paper argues control of oil revenue was central too.' },
   { id: 'act69', year: '1969', title: 'The reversal that wasn’t', owner: 'federal',
     quote: 'Licences could only be granted to Nigerian citizens or companies incorporated in Nigeria.',
     text: 'The Petroleum Act annulled the 1914 ordinance. Licences now went to Nigerians, and local-content rules required training Nigerian staff. But the Act vested all ownership and control of the industry in the state.',
-    note: 'Notice what changed (who may hold a licence) and what did not (title stays with a central authority).' },
+    },
   { id: 'ladder', year: '1971–79', title: 'Climbing the ladder', widget: 'ladder',
     text: 'The state raised its stake in joint ventures and the tax and royalty rates, following OPEC’s lead. Drag the year to see it happen.' },
   { id: 'lua78', year: '1978', title: 'The Land Use Act', owner: 'governors',
     text: 'The Land Use Act placed all land in each state under the Governor, to hold in trust for Nigerians. Before it, there was no uniform system of land tenure. Supporters say it unified a patchwork. Critics say it weakened customary rights; one study of Ekiti State found the rural poor were most affected.',
     note: 'The Act covers land. Oil title stayed under the Petroleum Act.' },
-  { id: 'now', year: 'Today', title: 'Still unsettled',
-    text: 'After 2003, militancy rose in the Niger Delta. Shell began selling onshore assets, including eight blocks for $2.7bn in 2012. Successive governments tried to overhaul the oil laws, and the reform bill became a battleground between the government and oil companies.',
-    note: 'Code4SA’s paper ends around 2016. Later developments, such as the 2021 Petroleum Industry Act, need your own sourcing.' }
+  { id: 'now', year: '2021', title: 'Petroleum Industry Act of 2021',
+    text:'In 2021, a cohesive legal framework was created to address the complaints about resource sharing and corruption. This included establishing institutions like the Nigerian Upstream Regulatory Commission (NUPRC), the NIgerian Midstream and Downstream Regulatory Authority (NMDPRA), converting the NNPC to a limited liability company and the Host Development Community Trust put in place to increase development in oil producing regions.',
+  }
 
+  
 
   ];
 
@@ -111,7 +112,7 @@ export function ownerAt(progress: number): Owner {
   return (segments.find((s) => progress <= s.to) ?? segments[segments.length - 1]).owner;
 }
 
-// Data for the 1971-79 slider: state stake in joint ventures, oil tax and royalty (%).
+// 1971-1979 data
 export const ladder = [
   { year: 1971, equity: 35, tax: 50, royalty: 12.5 },
   { year: 1973, equity: 35, tax: 55, royalty: 12.5 },
