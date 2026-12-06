@@ -29,7 +29,7 @@
     align-items: center;
     justify-content: center;
     color: #4a5568;
-    font-family: monospace;
+    font-family: Georgia, "Hedvig Letters Serif", serif;
     font-size: 0.9rem;
     border-top: 1px solid #1a202c;
   }

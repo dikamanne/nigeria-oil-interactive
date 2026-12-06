@@ -1,14 +1,12 @@
-/* Reset. Note: no height:100% and no overflow on html/body.
-   Those turn body into a scroll container and break sticky + scrollY. */
+
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  background-color: #0f1115; /* matches your Hero dark theme */
+  background-color: #0f1115; 
 }
 
-/* "clip" stops horizontal overflow WITHOUT creating a scroll container.
-   (overflow-x: hidden does create one, which is what broke the story.) */
+
 body { overflow-x: clip; }
 
 * { box-sizing: border-box; }
@@ -20,19 +18,18 @@ body { overflow-x: clip; }
   font-style: normal;
 }
 
-/* Colours for the pipeline story, tuned for your dark background. */
 :root {
   --bg: #0f1115;
   --ink: #e6eadf;
   --muted: #9aa69f;
   --card: #1a1f26;
   --line: #3d4c46;
-  --highlight: #e8b73a;
-  --community: #7fae78;
-  --crown: #9fb0ff;
-  --federal: #52c0c8;
+  --highlight: #0e4a4a;
+  --community: #341539;
+  --crown:#55225D ;
+  --federal: #9987A5;
   --governors: #cf8be3;
-  --serif: 'Newsreader', Georgia, serif;
+  --serif: 'Charis SIL', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 }
 
@@ -46,6 +43,7 @@ h1, h2 { line-height: 1.05; margin: 0 0 0.5em; }
 .btn {
   font: 500 0.9rem var(--mono);
   color: var(--ink);
+  border-radius: 10px;
   background: var(--card);
   border: 2px solid var(--ink);
   padding: 0.45rem 0.9rem;

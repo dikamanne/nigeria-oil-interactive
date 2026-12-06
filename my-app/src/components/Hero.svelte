@@ -5,7 +5,6 @@
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
   }
-  import { fade } from 'svelte/transition';
 </script>
 
 

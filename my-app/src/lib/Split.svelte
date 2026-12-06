@@ -28,8 +28,28 @@
 </div>
 
 <style>
-  .w { margin: 1rem 0; display: grid; gap: 0.8rem; justify-items: start; }
-  .bar { display: flex; width: 100%; height: 3.2rem; border: 2px solid var(--ink); overflow: hidden; }
-  .seg { transition: width 0.8s ease; display: grid; place-items: center; color: #fff; font: 500 0.8rem var(--mono); white-space: nowrap; overflow: hidden; }
+  .w { 
+    margin: 1rem 0; 
+    display: grid; 
+    gap: 0.8rem; 
+    justify-items: start; }
+
+  .bar { 
+    display: flex; 
+    width: 100%; 
+    height: 3.2rem; 
+    border: 2px solid black; 
+    border-radius: 10px; 
+    overflow: hidden; }
+
+  .seg { 
+    transition: width 0.8s ease; 
+    display: grid; 
+    place-items: center; 
+    color: #fff; 
+    font: 500 0.8rem var(--mono); 
+    white-space: nowrap; 
+    overflow: hidden; }
+    
   @media (prefers-reduced-motion: reduce) { .seg { transition: none; } }
 </style>

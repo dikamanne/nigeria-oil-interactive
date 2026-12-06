@@ -1,4 +1,4 @@
-// Shared helpers: step observer and a smooth numeric tween.
+
 
 export function inview(node: HTMLElement, opts: { index: number; onenter: (i: number) => void }) {
   const io = new IntersectionObserver(
@@ -11,7 +11,7 @@ export function inview(node: HTMLElement, opts: { index: number; onenter: (i: nu
   return { destroy: () => io.disconnect() };
 }
 
-/** Animate from -> to, calling set(v) each frame. Returns a cancel function. */
+
 export function tween(from: number, to: number, set: (v: number) => void, perUnit = 160, min = 700, max = 2400) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || from === to) {

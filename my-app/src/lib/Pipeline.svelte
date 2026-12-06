@@ -91,24 +91,75 @@
 </svg>
 
 <style>
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  svg { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; }
+
   .ghost, .pipe, .flow { fill: none; }
-  .ghost { stroke: var(--line); stroke-width: 6; stroke-dasharray: 2 7; }
-  .pipe { stroke-width: 10; stroke-linecap: butt; }
-  .flow { stroke: var(--highlight); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 16; animation: flow 1s linear infinite; }
+
+  .ghost { 
+    stroke: var(--line); 
+    stroke-width: 6; 
+    stroke-dasharray: 2 7; }
+
+  .pipe { 
+    stroke-width: 10; 
+    stroke-linecap: butt; }
+
+  .flow { 
+    stroke: var(--highlight); 
+    stroke-width: 3; 
+    stroke-linecap: round; 
+    stroke-dasharray: 1 16; 
+    animation: flow 1s linear infinite; }
+
   @keyframes flow { to { stroke-dashoffset: -17; } }
 
-  .tip { fill: var(--highlight); animation: pulse 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .tip { 
+    fill: var(--highlight); 
+    animation: pulse 1.4s ease-in-out infinite; 
+    transform-box: fill-box; 
+    transform-origin: center; }
+
   @keyframes pulse { 50% { transform: scale(1.5); opacity: 0.6; } }
 
-  .station { cursor: pointer; }
-  .station circle { fill: var(--bg); stroke: var(--line); stroke-width: 3; transition: fill 0.3s, stroke 0.3s; }
-  .station:hover circle { stroke: var(--ink); }
-  .station.reached circle { stroke: var(--ink); }
-  .station.active circle { fill: var(--highlight); }
-  .station text { font: 400 14px var(--mono); fill: var(--muted); opacity: 0.45; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; transition: opacity 0.3s; }
+  .station { 
+    cursor: pointer; }
+
+  .station circle { 
+    fill: var(--bg); 
+    stroke: var(--line); 
+    stroke-width: 3; 
+    transition: fill 0.3s, stroke 0.3s; }
+
+  .station:hover circle { 
+    stroke: var(--ink); }
+
+  .station.reached circle { 
+    stroke: var(--ink); }
+
+  .station.active circle { 
+    fill: var(--highlight); }
+
+  .station text { 
+    font: 400 14px var(--mono); 
+    fill: var(--muted); 
+    opacity: 0.45; 
+    paint-order: stroke; 
+    stroke: var(--bg); 
+    stroke-width: 4px; 
+    transition: opacity 0.3s; }
+
   .station.reached text, .station:hover text { opacity: 1; fill: var(--ink); }
-  .bar { stroke: var(--ink); stroke-width: 6; transition: transform 0.7s; transform-box: fill-box; transform-origin: center; }
+
+  .bar { 
+    stroke: var(--ink); 
+    stroke-width: 6; 
+    transition: transform 0.7s; 
+    transform-box: fill-box; 
+    transform-origin: center; }
 
   @media (prefers-reduced-motion: reduce) { .flow, .tip { animation: none; } * { transition: none !important; } }
 </style>

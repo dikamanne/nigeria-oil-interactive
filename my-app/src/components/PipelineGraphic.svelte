@@ -2,7 +2,6 @@
   import { fade } from 'svelte/transition';
   import Pipeline from '/workspaces/nigeria-oil-interactive/my-app/src/lib/Pipeline.svelte';
   import Split from '/workspaces/nigeria-oil-interactive/my-app/src/lib/Split.svelte';
-  import CutMap from '/workspaces/nigeria-oil-interactive/my-app/src/lib/CutMap.svelte';
   import Ladder from '/workspaces/nigeria-oil-interactive/my-app/src/lib/Ladder.svelte';
   import { stations, segments, ownerAt, ownerLabel } from '/workspaces/nigeria-oil-interactive/my-app/src/lib/data.ts';
 
@@ -55,7 +54,6 @@
             {#if active.quote}<blockquote>{active.quote}</blockquote>{/if}
             <p class="text">{active.text}</p>
             {#if active.widget === 'split'}<Split />{/if}
-            {#if active.widget === 'cut'}<CutMap />{/if}
             {#if active.widget === 'ladder'}<Ladder />{/if}
             {#if active.note}<p class="note">{active.note}</p>{/if}
           </article>

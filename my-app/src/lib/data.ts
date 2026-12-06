@@ -1,20 +1,18 @@
-// All story content lives here. Edit this file to change the story;
-// the components just draw whatever is in these arrays.
 
 export type Owner = 'community' | 'crown' | 'federal' | 'governors';
 export type Widget = 'split' | 'cut' | 'ladder';
 
 export type Station = {
   id: string;
-  at: number;            // position along the pipe AND scroll progress, 0 to 1 (computed below)
+  at: number;            
   year: string;
   title: string;
   text: string;
   kind?: 'gate' | 'crown';
   quote?: string;
   note?: string;
-  widget?: Widget;       // an interactive panel shown in the card
-  owner?: Owner;         // if set, the pipe changes colour here: this is the title chain
+  widget?: Widget;       
+  owner?: Owner;         
 };
 
 type Raw = Omit<Station, 'at'>;
@@ -55,7 +53,6 @@ const raw: Raw[] = [
   { id: 'raisman', year: '1958', title: 'Who gets the money?', widget: 'split',
     text: 'Until then, rents and royalties stayed in the three regions. The Raisman report proposed pooling them: 50% to the host region, 20% federal, 30% to the other regions. It began shifting power from the regions to the centre.',
     note: 'In 1956 Nnamdi Azikiwe warned a British official that if the West and North kept insisting on derivation, the East would “regionalise everything”.' },
-  // need a widget sort of like a stucky note explaining what the Raisman proposal (Raisman commission report is)
   
     { id: 'ppta', year: '1959', title: 'A 50-50 split',
     text: 'The Petroleum Profits Tax Act set a 50-50 profit share with foreign producers. It took effect from 1 January 1958, so it covered all production at Oloibiri. The model came from the Middle East, which had copied Venezuela’s 1948 system.' },
@@ -79,14 +76,13 @@ const raw: Raw[] = [
 
   ];
 
-// Space the stations evenly along the pipe. Add or remove entries above and this adapts.
+
 export const stations: Station[] = raw.map((s, i) => ({
   ...s,
   at: 0.03 + (i * 0.94) / (raw.length - 1)
 }));
 
-// Build the coloured pipe segments from the `owner` fields. Each segment runs
-// from one title change to the next.
+
 export type Segment = { from: number; to: number; owner: Owner };
 
 export const segments: Segment[] = (() => {
@@ -105,7 +101,7 @@ export const segments: Segment[] = (() => {
 })();
 
 export const ownerLabel: Record<Owner, string> = {
-  community: 'Communities', crown: 'The Crown', federal: 'The federal state', governors: 'State governors'
+  community: 'Communities', crown: 'The Crown', federal: 'The Federal State', governors: 'State Governors'
 };
 
 export function ownerAt(progress: number): Owner {

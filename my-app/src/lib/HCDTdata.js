@@ -41,7 +41,7 @@ export const STEPS = [
 export const FINANCIALS = {
   currentLawRate: 0.03,
   communityDemandRate: 0.10,
-  sampleOpexBillions: 100, // Used to illustrate tangible Naira impact on a ₦100B OPEX
+  sampleOpexBillions: 100, 
   totalPoolBillions: 373,
   splits: [
     { id: 'projects', label: 'Capital Projects', pct: 0.75, color: '#341539' },

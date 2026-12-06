@@ -50,10 +50,6 @@ $effect(() => {
     flippedCards[id] = !flippedCards[id];
   }
 
-  
-
-
-
 </script>
 
 <div class="HCDT"> 
@@ -90,7 +86,7 @@ $effect(() => {
               <!--dynamic bar-->
               
 
-              <!-- Live Readout Above Right Side of Bar (Never Overflows SVG) -->
+              <!-- live money readout-->
               <text
                 x={BAR_START_X + MAX_BAR_WIDTH}
                 y="95"
@@ -102,7 +98,7 @@ $effect(() => {
 
               
 
-              <!-- Animated OPEX Contribution Bar -->
+              <!-- animated bar -->
               <rect
                 x={BAR_START_X}
                 y="112"
@@ -113,7 +109,7 @@ $effect(() => {
                 
               />
 
-                <!-- Scale Reference Line (0% to 10%) -->
+                <!-- scale reference line -->
                 <line
                 x1={BAR_START_X}
                 y1="195"
@@ -144,7 +140,7 @@ $effect(() => {
 
 
           
-              <!-- STEP 1: WHERE IT GOES (75 / 20 / 5 SPLIT) -->
+              <!-- step 1: where it goes) -->
         {#if activeStep === 1}
           <g transition:fade={{ duration: 200 }}>
             <text x={BAR_START_X} y="55" class="svg-label">
@@ -170,7 +166,7 @@ $effect(() => {
               {/if}
             {/each}
 
-            <!-- Legend / Breakdown Callouts -->
+            <!-- breakdown callouts -->
             {#each stackedPool as seg, idx}
               <g transform="translate({BAR_START_X + idx * 210}, 190)">
                 <rect width="14" height="14" rx="3" fill={seg.color} />
@@ -185,7 +181,7 @@ $effect(() => {
           </g>
         {/if}
 
-        <!-- STEP 2: WHAT'S WORKING (INCORPORATION & CASE STUDIES) -->
+        <!-- step 2: what's working -->
         {#if activeStep === 2}
           <g transition:fade={{ duration: 200 }}>
             <text x={BAR_START_X} y="48" class="svg-label">
@@ -207,7 +203,7 @@ $effect(() => {
               ~30% Pending
             </text>
 
-            <!-- Two Regional Highlight Boxes inside SVG -->
+            <!-- impact boxes -->
             {#each IMPACTS as impact, idx}
               {@const boxX = BAR_START_X + idx * 320}
               <g transform="translate({boxX}, 120)">
@@ -228,27 +224,17 @@ $effect(() => {
           </g>
         {/if}
 
-        <!-- STEP 3: WHAT'S BROKEN (FRICTION & SECTION 257 DRAIN) -->
+        <!-- step 3: what's broken) -->
         {#if activeStep === 3}
           <g transition:fade={{ duration: 200 }}>
-          <!-- Hand-drawn crosshatch pattern for the stalled 30% -->
-  <defs>
-    <pattern
-      id="craft-hatch"
-      width="8"
-      height="8"
-      patternTransform="rotate(45 0 0)"
-      patternUnits="userSpaceOnUse"
-    >
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#8C2D46" stroke-width="2.5" />
-    </pattern>
-  </defs>
+          
+  
 
   <text x={BAR_START_X} y="42" class="svg-label">
     Two Places Where the 75% Capital Pool Breaks Down
   </text>
 
-  <!-- 1. Main Pipeline Bar (Plum & Lavender) -->
+  <!-- main pipeline bar -->
   <rect
     x={BAR_START_X}
     y="85"
@@ -260,7 +246,7 @@ $effect(() => {
     stroke-width="2.5"
   />
 
-  <!-- 2. Problem A: The 30% Blocked Zone (Left side) -->
+  <!-- 30% section -->
   <g
     class="clickable-pin"
     onclick={() => (selectedIndex = 0)}
@@ -279,7 +265,7 @@ $effect(() => {
       stroke="#8C2D46"
       stroke-width={selectedIndex === 0 ? 3.5 : 2}
     />
-    <!-- Simple Pointer Line & Label -->
+    <!-- pointer line -->
     <line
       x1={BAR_START_X + (MAX_BAR_WIDTH * 0.15)}
       y1="131"
@@ -300,7 +286,7 @@ $effect(() => {
     </text>
   </g>
 
-  <!-- 3. Problem B: Section 257 Downward Leak (Right side) -->
+  <!-- section 257 leak -->
   <g
     class="clickable-pin"
     onclick={() => (selectedIndex = 1)}
@@ -308,7 +294,7 @@ $effect(() => {
     role="button"
     tabindex="0"
   >
-    <!-- Animated Leak Pipe -->
+    <!-- leak animation -->
     <path
       d="M 520 131 L 520 175 L 555 195"
       fill="none"
@@ -318,7 +304,7 @@ $effect(() => {
       stroke-linejoin="round"
       in:draw={{ duration: 500, delay: 250 }}
     />
-    <!-- Arrowhead -->
+    <!-- arrowhead -->
     <polygon
       points="552,188 564,200 547,201"
       fill="#8C2D46"
@@ -336,9 +322,9 @@ $effect(() => {
     </text>
   </g>
 
-  <!-- 4. Hand-Stamped Explanation Note Box -->
+  <!-- explanation box -->
   <g transform="translate({BAR_START_X}, 242)">
-    <!-- Solid ink offset shadow -->
+    <!-- offset shadow -->
     <rect
       x="4"
       y="4"
@@ -347,7 +333,7 @@ $effect(() => {
       rx="8"
       fill="#341539"
     />
-    <!-- Cream note card -->
+    <!-- cream note card -->
     <rect
       x="0"
       y="0"
@@ -371,7 +357,7 @@ $effect(() => {
    {/if}
    </svg>
 
-      <!-- Step 0 Interactive Toggle Controls -->
+      <!-- Step 0 interactive toggle -->
       {#if activeStep === 0}
         <div class="rate-controls">
           <span class="control-label">Simulate OPEX Rate:</span>
@@ -394,7 +380,7 @@ $effect(() => {
     {:else}
 
       
-      <!-- STEP 4: REFORM FLIP CARDS -->
+      <!-- step 4 flip cards-->
       <div class="reform-grid" transition:fade={{ duration: 200 }}>
         {#each REFORMS as card}
           {@const showProposed = !!flippedCards[card.id]}
@@ -408,7 +394,7 @@ $effect(() => {
               <span class="badge">
                 {showProposed ? 'COMMUNITY REFORM' : 'CURRENT PIA LAW'}
               </span>
-              <span class="flip-hint">Click to compare ↻</span>
+              <span class="flip-hint">click to compare ↻</span>
             </div>
             <h4>{card.title}</h4>
             <p>{showProposed ? card.proposed : card.current}</p>
@@ -418,7 +404,7 @@ $effect(() => {
     {/if}
   </div>
 
-  <!-- Footer: Caption, Source, & Stepper Controls -->
+  <!-- footer -->
   <footer class="card-footer">
     <div class="caption-block">
       <p class="caption">{currentStepData.caption}</p>
