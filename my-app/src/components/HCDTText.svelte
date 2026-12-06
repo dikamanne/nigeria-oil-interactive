@@ -22,9 +22,14 @@ While the HCDT stops short of restoring true communal ownership, it represents t
 
 <style>
 .paragraph-wrapper {
-    padding: 0 4rem;
+    padding: 3rem 4rem;
     justify-content: center;
-    margin-top: 5rem;
+    background-color: #FDF6E2;
+    
 
+}
+
+.law-text-paragraph{
+  color: black;
 }
 </style>

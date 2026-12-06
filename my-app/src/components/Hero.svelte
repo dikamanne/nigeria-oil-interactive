@@ -5,7 +5,6 @@
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
   }
-
   import { fade } from 'svelte/transition';
 </script>
 
@@ -54,7 +53,6 @@
     justify-content: center;
     background-color: #FDF6E2; 
     overflow: hidden;
-    padding: 0 2rem;
     box-sizing: border-box;
     border: 1px solid #E6DEC9;
   }

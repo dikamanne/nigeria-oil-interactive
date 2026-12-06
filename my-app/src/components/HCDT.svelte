@@ -9,11 +9,13 @@
 
   import { Tween } from 'svelte/motion';
   import {cubicOut} from 'svelte/easing';
-  import {fade, draw} from 'svelte/transition';
+  import {fade, draw, fly} from 'svelte/transition';
   import {STEPS, FINANCIALS, IMPACTS, BOTTLENECKS, REFORMS} from '../lib/HCDTdata.js';
   import {scaleLinear, computeStackedSegments, formatNairaBillions} from '../utils/chartMath'
+  import './HCDT.css'; 
 
   let activeStep = $state(0);
+  let selectedIndex = $state(0);
   let isDemandRate = $state(false);
   let activeBottleneck = $state(BOTTLENECKS[0]);
   let flippedCards = $state<Record<string, boolean>>({});
@@ -36,7 +38,9 @@ $effect(() => {
   const MAX_BAR_WIDTH = 620;
 
   let currentStepData = $derived(STEPS[activeStep]);
-  let hcdtBarWidth = $derived(scaleLinear(animateRate,FINANCIALS.communityDemandRate, MAX_BAR_WIDTH));
+  let hcdtBarWidth = $derived(
+  scaleLinear(animateRate.current, FINANCIALS.communityDemandRate, MAX_BAR_WIDTH)
+);
   let sampleNairaYield = $derived(animateRate.current * FINANCIALS.sampleOpexBillions);
 
   let stackedPool = $derived(computeStackedSegments(FINANCIALS.splits, MAX_BAR_WIDTH, BAR_START_X));
@@ -52,8 +56,9 @@ $effect(() => {
 
 </script>
 
-
+<div class="HCDT"> 
 <article class="graphic-card">
+<div class="graphic-card-texture"></div>
   
   <!--stepper navigation-->
   <nav class="step-tabs" >
@@ -83,68 +88,62 @@ $effect(() => {
           {#if activeStep === 0}
             <g transition:fade={{duration: 200}}>
               <!--dynamic bar-->
-              <text x={BAR_START_X} y="165" class="svg-label">
-                Host Community Trust ({isDemandRate ? 'Community Demand: 10%' : 'Current PIA Law: 3%'} of Annual OPEX)
-              </text>
+              
 
               <!-- Live Readout Above Right Side of Bar (Never Overflows SVG) -->
-    <text
-      x={BAR_START_X + MAX_BAR_WIDTH}
-      y="95"
-      text-anchor="end"
-      class="svg-value tabular"
-    >
-      {(animateRate.current * 100).toFixed(1)}% ({formatNairaBillions(sampleNairaYield)} per ₦100B OPEX)
-    </text>
+              <text
+                x={BAR_START_X + MAX_BAR_WIDTH}
+                y="95"
+                text-anchor="end"
+                class="svg-value tabular"
+              >
+              {(animateRate.current * 100).toFixed(1)}% ({formatNairaBillions(sampleNairaYield)} per ₦100B OPEX)
+              </text>
 
-    <!-- Background Track (10% Ceiling) -->
-    <rect
-      x={BAR_START_X}
-      y="112"
-      width={MAX_BAR_WIDTH}
-      height="54"
-      rx="4"
-      fill="#E2E8F0"
-    />
+              
 
-    <!-- Animated OPEX Contribution Bar -->
-    <rect
-      x={BAR_START_X}
-      y="112"
-      width={hcdtBarWidth}
-      height="54"
-      rx="4"
-      fill={isDemandRate ? '#0D9488' : '#0F766E'}
-    />
+              <!-- Animated OPEX Contribution Bar -->
+              <rect
+                x={BAR_START_X}
+                y="112"
+                width={hcdtBarWidth}
+                height="54"
+                rx="4"
+                fill={isDemandRate ? '#341539' : '#341539'}
+                
+              />
 
                 <!-- Scale Reference Line (0% to 10%) -->
-    <line
-      x1={BAR_START_X}
-      y1="195"
-      x2={BAR_START_X + MAX_BAR_WIDTH}
-      y2="195"
-      stroke="#CBD5E1"
-      stroke-dasharray="4 4"
-    />
-    <text x={BAR_START_X} y="218" class="svg-muted">0% OPEX</text>
-    <text
-      x={BAR_START_X + MAX_BAR_WIDTH * 0.3}
-      y="218"
-      class="svg-muted"
-      text-anchor="middle"
-    >
-      3% Current Law
-    </text>
-    <text
-      x={BAR_START_X + MAX_BAR_WIDTH}
-      y="218"
-      class="svg-muted"
-      text-anchor="end"
-    >
-      10% Community Demand
-    </text>
-  </g>
-{/if}
+                <line
+                x1={BAR_START_X}
+                y1="195"
+                x2={BAR_START_X + MAX_BAR_WIDTH}
+                y2="195"
+                stroke="#CBD5E1"
+                stroke-dasharray="4 4"
+              />
+                <text x={BAR_START_X} y="218" class="svg-muted" color="#0f172a">0% OPEX</text>
+                <text
+                  x={BAR_START_X + MAX_BAR_WIDTH * 0.3}
+                  y="218"
+                  class="svg-muted"
+                  text-anchor="middle"
+                >
+                  3% Current Law
+                </text>
+                <text
+                  x={BAR_START_X + MAX_BAR_WIDTH}
+                  y="218"
+                  class="svg-muted"
+                  text-anchor="end"
+                >
+                  10% Community Demand
+                </text>
+              </g>
+            {/if}
+
+
+          
               <!-- STEP 1: WHERE IT GOES (75 / 20 / 5 SPLIT) -->
         {#if activeStep === 1}
           <g transition:fade={{ duration: 200 }}>
@@ -232,76 +231,145 @@ $effect(() => {
         <!-- STEP 3: WHAT'S BROKEN (FRICTION & SECTION 257 DRAIN) -->
         {#if activeStep === 3}
           <g transition:fade={{ duration: 200 }}>
-            <text x={BAR_START_X} y="48" class="svg-label">
-              Where Funds Stall or Drain Out of the 75% Capital Projects Pool
-            </text>
+          <!-- Hand-drawn crosshatch pattern for the stalled 30% -->
+  <defs>
+    <pattern
+      id="craft-hatch"
+      width="8"
+      height="8"
+      patternTransform="rotate(45 0 0)"
+      patternUnits="userSpaceOnUse"
+    >
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8C2D46" stroke-width="2.5" />
+    </pattern>
+  </defs>
 
-            <!-- Base Pipeline Bar -->
-            <rect
-              x={BAR_START_X}
-              y="95"
-              width={MAX_BAR_WIDTH}
-              height="44"
-              rx="4"
-              fill="#0F766E"
-              opacity="0.85"
-            />
-            <!-- Unincorporated 30% Hatched/Dimmed Zone -->
-            <rect
-              x={BAR_START_X}
-              y="95"
-              width={MAX_BAR_WIDTH * 0.3}
-              height="44"
-              rx="4"
-              fill="#DC2626"
-              opacity="0.3"
-            />
+  <text x={BAR_START_X} y="42" class="svg-label">
+    Two Places Where the 75% Capital Pool Breaks Down
+  </text>
 
-            <!-- Section 257 Downward Siphon Path -->
-            <path
-              d="M 525 139 L 525 195 L 565 215"
-              fill="none"
-              stroke="#DC2626"
-              stroke-width="4"
-              stroke-linecap="round"
-              transition:draw={{ duration: 600 }}
-            />
+  <!-- 1. Main Pipeline Bar (Plum & Lavender) -->
+  <rect
+    x={BAR_START_X}
+    y="85"
+    width={MAX_BAR_WIDTH}
+    height="46"
+    rx="8"
+    fill="#9987A5"
+    stroke="#341539"
+    stroke-width="2.5"
+  />
 
-            <!-- Interactive Bottleneck Pins -->
-            {#each BOTTLENECKS as pin}
-              {@const isSelected = activeBottleneck.id === pin.id}
-              <g
-                class="clickable-pin"
-                transform="translate({pin.x}, {pin.y})"
-                onclick={() => (activeBottleneck = pin)}
-                onkeydown={(e) => e.key === 'Enter' && (activeBottleneck = pin)}
-                role="button"
-                tabindex="0"
-              >
-                <circle
-                  r={isSelected ? 12 : 9}
-                  fill="#DC2626"
-                  stroke="#FFFFFF"
-                  stroke-width="2.5"
-                />
-                <text
-                  y="-18"
-                  text-anchor="middle"
-                  class="svg-pin-label"
-                  class:selected={isSelected}
-                  >
-                    {pin.label}
-                </text>
-              </g>
-            {/each}
+  <!-- 2. Problem A: The 30% Blocked Zone (Left side) -->
+  <g
+    class="clickable-pin"
+    onclick={() => (selectedIndex = 0)}
+    onkeydown={(e) => e.key === 'Enter' && (selectedIndex = 0)}
+    role="button"
+    tabindex="0"
+    in:fly={{ x: -12, duration: 350, delay: 100 }}
+  >
+    <rect
+      x={BAR_START_X}
+      y="85"
+      width={MAX_BAR_WIDTH * 0.3}
+      height="46"
+      rx="8"
+      fill="url(#craft-hatch)"
+      stroke="#8C2D46"
+      stroke-width={selectedIndex === 0 ? 3.5 : 2}
+    />
+    <!-- Simple Pointer Line & Label -->
+    <line
+      x1={BAR_START_X + (MAX_BAR_WIDTH * 0.15)}
+      y1="131"
+      x2={BAR_START_X + (MAX_BAR_WIDTH * 0.15)}
+      y2="165"
+      stroke="#8C2D46"
+      stroke-width="2.5"
+      stroke-dasharray="4 3"
+    />
+    <text
+      x={BAR_START_X + (MAX_BAR_WIDTH * 0.15)}
+      y="184"
+      text-anchor="middle"
+      class="svg-pin-label"
+      class:selected={selectedIndex === 0}
+    >
+      ① 30% Stalled (Unincorporated)
+    </text>
+  </g>
 
-            <!-- Selected Bottleneck Detail Box -->
-            <foreignObject x={BAR_START_X + 16} y="266" width={MAX_BAR_WIDTH - 32} height="48">
-              <p class="fo-text">{activeBottleneck.summary}</p>
-            </foreignObject>
-          </g>
-        {/if}
-      </svg>
+  <!-- 3. Problem B: Section 257 Downward Leak (Right side) -->
+  <g
+    class="clickable-pin"
+    onclick={() => (selectedIndex = 1)}
+    onkeydown={(e) => e.key === 'Enter' && (selectedIndex = 1)}
+    role="button"
+    tabindex="0"
+  >
+    <!-- Animated Leak Pipe -->
+    <path
+      d="M 520 131 L 520 175 L 555 195"
+      fill="none"
+      stroke="#8C2D46"
+      stroke-width={selectedIndex === 1 ? 4.5 : 3}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      in:draw={{ duration: 500, delay: 250 }}
+    />
+    <!-- Arrowhead -->
+    <polygon
+      points="552,188 564,200 547,201"
+      fill="#8C2D46"
+      in:fade={{ duration: 200, delay: 650 }}
+    />
+    <text
+      x="565"
+      y="220"
+      text-anchor="middle"
+      class="svg-pin-label"
+      class:selected={selectedIndex === 1}
+      in:fly={{ y: 6, duration: 300, delay: 400 }}
+    >
+      ② Sec. 257 Siphon Drain
+    </text>
+  </g>
+
+  <!-- 4. Hand-Stamped Explanation Note Box -->
+  <g transform="translate({BAR_START_X}, 242)">
+    <!-- Solid ink offset shadow -->
+    <rect
+      x="4"
+      y="4"
+      width={MAX_BAR_WIDTH}
+      height="66"
+      rx="8"
+      fill="#341539"
+    />
+    <!-- Cream note card -->
+    <rect
+      x="0"
+      y="0"
+      width={MAX_BAR_WIDTH}
+      height="66"
+      rx="8"
+      fill="#F7EED6"
+      stroke="#341539"
+      stroke-width="2"
+    />
+    <foreignObject x="16" y="10" width={MAX_BAR_WIDTH - 32} height="48">
+      {#key selectedIndex}
+        <p class="fo-text" in:fade={{ duration: 180 }}>
+          <strong>{activeBottleneck.label}:</strong> {activeBottleneck.summary}
+        </p>
+      {/key}
+    </foreignObject>
+  </g>
+           </g>
+       
+   {/if}
+   </svg>
 
       <!-- Step 0 Interactive Toggle Controls -->
       {#if activeStep === 0}
@@ -322,8 +390,10 @@ $effect(() => {
             Community Demand (10%)
           </button>
         </div>
-      {/if}
+     {/if}
     {:else}
+
+      
       <!-- STEP 4: REFORM FLIP CARDS -->
       <div class="reform-grid" transition:fade={{ duration: 200 }}>
         {#each REFORMS as card}
@@ -365,305 +435,5 @@ $effect(() => {
     </div>
   </footer>
 </article>
+</div>
 
- <style>
-  /* --- Card Shell & Editorial Typography --- */
-  .graphic-card {
-    max-width: 740px;
-    margin: 2rem auto;
-    padding: 1.5rem;
-    background: #faf9f6;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #1e293b;
-  }
-
-  .kicker {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #0f766e;
-    margin-bottom: 0.35rem;
-  }
-
-  .headline {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.45rem;
-    line-height: 1.25;
-    margin: 0 0 1rem;
-    color: #0f172a;
-  }
-
-  /* --- Step Navigation Tabs --- */
-  .step-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 0.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .tab-btn {
-    background: transparent;
-    border: 1px solid #cbd5e1;
-    border-radius: 4px;
-    padding: 0.4rem 0.7rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #475569;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .tab-btn:hover {
-    background: #f1f5f9;
-  }
-
-  .tab-btn.active {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #0f172a;
-  }
-
-  /* --- Visualization Stage --- */
-  .stage-container {
-    min-height: 330px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .editorial-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* --- SVG Text & Pins --- */
-  .svg-label {
-    font-size: 13px;
-    font-weight: 600;
-    fill: #1e293b;
-  }
-
-  .svg-muted {
-    font-size: 12px;
-    fill: #64748b;
-  }
-
-  .svg-bar-text.dark {
-    font-size: 13px;
-    font-weight: 700;
-    fill: #1e293b;
-  }
-
-  .svg-bar-text.light {
-    font-size: 18px;
-    font-weight: 700;
-    fill: #ffffff;
-  }
-
-  .svg-sub-light {
-    font-size: 12px;
-    font-weight: 600;
-    fill: #f8fafc;
-  }
-
-  .svg-value {
-    font-size: 13px;
-    font-weight: 700;
-    fill: #0f766e;
-  }
-
-  .svg-kicker {
-    font-size: 11px;
-    font-weight: 700;
-    fill: #0f766e;
-    text-transform: uppercase;
-  }
-
-  .svg-big-stat {
-    font-family: Georgia, serif;
-    font-size: 24px;
-    font-weight: 700;
-    fill: #0f172a;
-  }
-
-  .svg-pin-label {
-    font-size: 12px;
-    font-weight: 600;
-    fill: #7f1d1d;
-  }
-
-  .svg-pin-label.selected {
-    font-weight: 800;
-    text-decoration: underline;
-  }
-
-  .svg-danger-title {
-    font-size: 13px;
-    font-weight: 700;
-    fill: #991b1b;
-  }
-
-  .clickable-pin {
-    cursor: pointer;
-  }
-
-  .fo-text {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.4;
-    color: #334155;
-  }
-
-  .fo-text.danger {
-    color: #7f1d1d;
-  }
-
-  /* --- Step 0 Rate Simulator Controls --- */
-  .control-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-    padding: 0.6rem 0.8rem;
-    background: #f1f5f9;
-    border-radius: 4px;
-  }
-
-  .control-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-right: auto;
-  }
-
-  .toggle-pill {
-    padding: 0.35rem 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #1e293b;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .toggle-pill.active {
-    background: #0f766e;
-    color: #ffffff;
-    border-color: #0f766e;
-  }
-
-  /* --- Step 4 Reform Comparison Cards --- */
-  .reform-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 0.85rem;
-    padding: 0.5rem 0;
-  }
-
-  .reform-card {
-    text-align: left;
-    background: #ffffff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 1rem;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-
-  .reform-card.proposed {
-    border-color: #0f766e;
-    background: #f0fdfa;
-  }
-
-  .reform-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.7rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .reform-badge {
-    color: #64748b;
-  }
-
-  .reform-card.proposed .reform-badge {
-    color: #0f766e;
-  }
-
-  .flip-hint {
-    color: #94a3b8;
-  }
-
-  .reform-title {
-    margin: 0 0 0.4rem;
-    font-size: 1rem;
-    color: #0f172a;
-  }
-
-  .reform-body {
-    margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    color: #334155;
-  }
-
-  /* --- Footer & Prev/Next Controls --- */
-  .card-footer {
-    border-top: 1px solid #e2e8f0;
-    margin-top: 1rem;
-    padding-top: 0.85rem;
-  }
-
-  .caption {
-    margin: 0 0 0.75rem;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #334155;
-  }
-
-  .footer-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .source {
-    font-size: 0.75rem;
-    color: #64748b;
-  }
-
-  .prev-next {
-    display: flex;
-    gap: 0.4rem;
-  }
-
-  .prev-next button {
-    padding: 0.3rem 0.65rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 4px;
-    color: #1e293b;
-    cursor: pointer;
-  }
-
-  .prev-next button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-</style>          

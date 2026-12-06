@@ -51,9 +51,9 @@
         {#key active.id}
           <article class="card" in:fade={{ duration: 300 }}>
             <p class="year">{active.year}</p>
-            <h2>{active.title}</h2>
+            <h2 class ="title">{active.title}</h2>
             {#if active.quote}<blockquote>{active.quote}</blockquote>{/if}
-            <p>{active.text}</p>
+            <p class="text">{active.text}</p>
             {#if active.widget === 'split'}<Split />{/if}
             {#if active.widget === 'cut'}<CutMap />{/if}
             {#if active.widget === 'ladder'}<Ladder />{/if}
@@ -73,14 +73,17 @@
 </section>
 
 <footer class="outro">
-  <p>Sources: Raji and Abejide (2014); Code4SA, “Tracing the development of oil regimes in Nigeria”; Land Use Act reporting from The Guardian (Nigeria) and an Ekiti State study at North-West University. Diagrams are schematic.</p>
+  <p class="outro-text">Sources: Raji and Abejide (2014); Code4SA, “Tracing the development of oil regimes in Nigeria”; Land Use Act reporting from The Guardian (Nigeria) and an Ekiti State study at North-West University. Diagrams are schematic.</p>
 </footer>
 
 <style>
   .meter { position: fixed; top: 0; left: 0; height: 4px; background: var(--highlight); z-index: 10; }
-  
+  .card-col .holder {color: black}
+  .card .year {color:black}
+  .card .title {color: black}
+  .card .text {color: black}
 
-  .track { position: relative; }
+  .track { position: relative; background-color: #FDF6E2; }
   .stage {
     position: sticky; top: 0; height: 100vh; height: 100svh;
     display: grid; grid-template-columns: minmax(160px, 38%) 1fr; gap: 1rem;
@@ -92,11 +95,12 @@
   .holder { margin: 0; padding-left: 0.7rem; border-left: 6px solid var(--c); font: 400 0.9rem var(--mono); transition: border-color 0.6s; }
   .year { font: 400 1rem var(--mono); color: var(--muted); margin: 0 0 0.3rem; }
   h2 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); }
-  blockquote { font: 400 0.88rem/1.5 var(--mono); margin: 0.8rem 0; padding: 0.7rem 1rem; background: var(--card); border-left: 4px solid var(--crown); }
-  .note { color: var(--muted); font-size: 0.92rem; font-style: italic; }
-  .hint { color: var(--muted); }
+  blockquote { font: 400 0.88rem/1.5 black; margin: 0.8rem 0; padding: 0.7rem 1rem; background:var(--card) ; border-left: 4px solid var(--crown); }
+  .note { color: black; font-size: 0.92rem; font-style: italic; }
+  .hint { color: black; }
   .nav { display: flex; gap: 0.6rem; }
-  .outro { max-width: 38rem; margin: 0 auto; padding: 10vh 1.2rem calc(10vh + env(safe-area-inset-bottom, 0px)); color: var(--muted); }
+  .outro { background-color:#FDF6E2;  margin: 0 auto; padding: 10vh 1.2rem calc(10vh + env(safe-area-inset-bottom, 0px)); background-color:#FDF6E2; }
+  .outro .outro-text {color:black}
 
   @media (max-width: 640px) {
     .stage { grid-template-columns: 1fr; grid-template-rows: 34% 1fr; }

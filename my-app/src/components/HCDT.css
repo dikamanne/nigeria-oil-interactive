@@ -1,0 +1,291 @@
+.HCDT {
+  background-color: #FDF6E2;
+  /* Subtle warm grid paper backdrop */
+  background-image: 
+    linear-gradient(to right, rgba(52, 21, 57, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 21, 57, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 3rem 4rem;
+}
+
+/* --- Card Shell: Hand-Trimmed Cardstock & Stamp Shadow --- */
+.graphic-card {
+  position: relative;
+  max-width: 800px;
+  max-height: 800px;
+  margin: 2rem auto;
+  padding: 1.85rem 2.1rem;
+  background: #FFFDF7;
+  border: 2.5px solid #341539;
+  /* Subtle hand-cut organic box shape */
+  border-radius: 18px 6px 22px 8px / 8px 20px 6px 18px;
+  box-shadow: 
+    inset 0 0 0 2px #F3E9D2,
+    6px 6px 0px #341539;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #341539;
+  overflow: hidden;
+}
+
+/* Gritty Risograph Halftone Grain */
+.graphic-card-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.11;
+  background-image: 
+    radial-gradient(circle, #341539 20%, transparent 25%),
+    radial-gradient(circle, #9987A5 15%, transparent 20%);
+  background-size: 4px 4px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+  z-index: 2;
+}
+
+/* --- Step Navigation Tabs: Index Card / Scrap Tabs --- */
+.step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  border-bottom: 2px dashed rgba(52, 21, 57, 0.35);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+  background: #F7EED6;
+  border: 2px solid #341539;
+  /* Slightly wonky hand-snipped badge shape */
+  border-radius: 10px 3px 12px 4px / 4px 10px 3px 12px;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #341539;
+  box-shadow: 2px 2px 0px #341539;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  background: #E5D9EC;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #341539;
+}
+
+.tab-btn.active {
+  background: #55225D;
+  color: #FDF6E2;
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #341539;
+}
+
+/* --- Visualization Stage --- */
+.stage-container {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editorial-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- SVG Text & Pins --- */
+.svg-label { font-size: 13px; font-weight: 700; fill: #341539; }
+.svg-muted { font-size: 12px; fill: #6D597A; }
+.svg-bar-text.dark { font-size: 13px; font-weight: 800; fill: #341539; }
+.svg-bar-text.light { font-size: 18px; font-weight: 800; fill: #FDF6E2; }
+.svg-sub-light { font-size: 12px; font-weight: 600; fill: #F3E9D2; }
+.svg-value { font-size: 13px; font-weight: 800; fill: #55225D; }
+.svg-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  fill: #6D597A;
+  text-transform: uppercase;
+}
+.svg-big-stat {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 700;
+  fill: #341539;
+}
+.svg-pin-label { font-size: 12px; font-weight: 700; fill: #8C2D46; }
+.svg-pin-label.selected { font-weight: 800; text-decoration: underline wavy #8C2D46; }
+.svg-danger-title { font-size: 13px; font-weight: 800; fill: #8C2D46; }
+.clickable-pin { cursor: pointer; }
+.fo-text { margin: 0; font-size: 12.5px; line-height: 1.45; color: #341539; }
+.fo-text.danger { color: #8C2D46; }
+
+/* --- Step 0 Rate Simulator Controls: Cutout Label Strip --- */
+.control-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  background: #F7EED6;
+  border: 2px solid #341539;
+  border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px;
+  box-shadow: 3px 3px 0px #9987A5;
+}
+
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #341539;
+  margin-right: auto;
+}
+
+.toggle-pill {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid #341539;
+  /* Organic pebble / hand-inked oval shape */
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  background: #FFFDF7;
+  color: #341539;
+  box-shadow: 2px 2px 0px #341539;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.toggle-pill:hover {
+  background: #EFE7F4;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #341539;
+}
+
+.toggle-pill.active {
+  background: #341539;
+  color: #FDF6E2;
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #341539;
+}
+
+/* --- Step 4 Reform Comparison Cards: Pinned Scrapbook Cards --- */
+.reform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.reform-card {
+  text-align: left;
+  background: #FFFDF7;
+  border: 2px solid #341539;
+  border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px;
+  padding: 1.1rem;
+  box-shadow: 3px 3px 0px #341539;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+
+.reform-card:hover {
+  transform: rotate(-0.4deg) translateY(-2px);
+  box-shadow: 5px 5px 0px #9987A5;
+}
+
+.reform-card.proposed {
+  border: 2.5px solid #55225D;
+  background: #F1E9F6;
+  box-shadow: 4px 4px 0px #55225D;
+}
+
+.reform-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.reform-badge { color: #6D597A; }
+.reform-card.proposed .reform-badge { color: #55225D; }
+.flip-hint { color: #8A7696; font-style: italic; text-transform: none; }
+
+.reform-title {
+  margin: 0 0 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #341539;
+}
+
+.reform-body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #341539;
+}
+
+/* --- Footer & Prev/Next Controls --- */
+.card-footer {
+  border-top: 2px dashed rgba(52, 21, 57, 0.35);
+  margin-top: 1.25rem;
+  padding-top: 0.95rem;
+}
+
+.caption {
+  margin: 0 0 0.85rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #341539;
+}
+
+.footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.source {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: #6D597A;
+}
+
+.prev-next {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.prev-next button {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #F7EED6;
+  border: 2px solid #341539;
+  border-radius: 4px 12px 5px 10px / 10px 4px 12px 5px;
+  color: #341539;
+  box-shadow: 2px 2px 0px #341539;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.prev-next button:hover:not(:disabled) {
+  background: #9987A5;
+  color: #FFFDF7;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #341539;
+}
+
+.prev-next button:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+

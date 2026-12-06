@@ -6,10 +6,10 @@
     }
   }
 
-  import { fade } from 'svelte/transition';
 </script>
 
-<div class = "paragraph-wrapper">
+<div id=scrolly-start class=scrolly-wrapper>
+  <div class = "paragraph-wrapper">
 <p class="intro-paragraph">
       For decades, the people of the Niger Delta have argued for the return of oil ownership to their communities. 
       To the people in the region, communal ownership would mean having direct control over land and its resources, managing extraction revenues locally and holding real decision-making power over environmental protection. 
@@ -32,13 +32,23 @@ Weak institutions are a core driver of Nigeria’s resource curse, rooted heavil
 
 </p>
 </div>
+</div>
+
 
 <style>
-.paragraph-wrapper {
-    padding: 0 4rem;
-    justify-content: center;
-    margin-top: 5rem;
 
+.scrolly-wrapper {
+  background-color: #FDF6E2;
+  display: flow-root;
+}
+.paragraph-wrapper {
+    padding: 3rem 4rem;
+    background-color: #FDF6E2;
+    justify-content: center;
     
+}
+
+.intro-paragraph {
+  color: black;
 }
 </style>
