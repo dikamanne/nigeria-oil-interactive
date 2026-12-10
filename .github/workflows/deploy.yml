@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./your-subfolder-name  # <-- Replace with your subfolder name
+        working-directory: ./my-app  
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -36,7 +36,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './your-subfolder-name/build'  # <-- Include your subfolder name here too
+          path: './my-app/build' 
 
   deploy:
     environment:
