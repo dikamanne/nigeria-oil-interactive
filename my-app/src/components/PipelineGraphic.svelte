@@ -1,9 +1,9 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
-  import Pipeline from '/workspaces/nigeria-oil-interactive/my-app/src/lib/Pipeline.svelte';
-  import Split from '/workspaces/nigeria-oil-interactive/my-app/src/lib/Split.svelte';
-  import Ladder from '/workspaces/nigeria-oil-interactive/my-app/src/lib/Ladder.svelte';
-  import { stations, segments, ownerAt, ownerLabel } from '/workspaces/nigeria-oil-interactive/my-app/src/lib/data.ts';
+  import Pipeline from '../lib/Pipeline.svelte';
+  import Split from '../lib/Split.svelte';
+  import Ladder from '../lib/Ladder.svelte';
+  import { stations, segments, ownerAt, ownerLabel } from '../lib/data.ts';
 
   let scrollY = $state(0);
   let innerHeight = $state(0);
