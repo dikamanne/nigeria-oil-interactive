@@ -14,7 +14,12 @@ export default defineConfig({
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter()
+			adapter: adapter(),
+			paths: {
+				// Replace '/your-repo-name' with your actual repository name!
+				// (Leave it as '' ONLY if your repo is literally named username.github.io)
+				base: process.argv.includes('dev') ? '' : '/nigeria-oil-interactive'
+			}
 		})
 	]
 });
