@@ -1,8 +1,8 @@
 <script lang="ts">
-  // Interactive: toggle between "before" and "after" the Raisman proposal.
+  // interactive: toggle between "before" and "after" the Raisman proposal.
   let after = $state(false);
 
-  // Widths animate because CSS transitions the `width` change.
+  
   let parts = $derived(
     after
       ? [{ label: 'Host region', pct: 50, c: 'var(--community)' },
